@@ -57,3 +57,10 @@ const VIDEOS = Array.from({length: 5}, (_, i) => `v/v${i + 1}`);
   const end = () => { el.classList.add('out'); document.body.classList.remove('lock'); setTimeout(() => el.remove(), 900) };
   setTimeout(end, 2300); el.addEventListener('click', end);
 })();
+
+/* menu fixo só aparece depois do topo, sem cobrir os botões da capa */
+(() => {
+  const d = document.querySelector('.dock'), h = document.querySelector('.hero'); if (!d || !h) return;
+  d.classList.add('off');
+  new IntersectionObserver(([e]) => d.classList.toggle('off', e.isIntersecting), {threshold: 0}).observe(h);
+})();
